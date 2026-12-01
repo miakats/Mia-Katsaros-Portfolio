@@ -3,7 +3,7 @@
 // --- Settings you may need to change ---
 // Paste the form ID from Formspree here (the part after formspree.io/f/), e.g. "xyzabcd".
 // While it is empty, the contact form opens the visitor's email app instead.
-const FORMSPREE_ID = "";
+const FORMSPREE_ID = "xbgovwpo";
 const CONTACT_EMAIL = "Mia.Alexis.Katsaros@gmail.com";
 
 document.addEventListener("DOMContentLoaded", () => {
