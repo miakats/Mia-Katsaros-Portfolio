@@ -35,9 +35,9 @@
 
   <main id="main">
     <section class="hero" aria-label="Introduction">
-      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/hero-poster.jpg" aria-hidden="true">
-        <source src="/assets/video/hero.mp4" type="video/mp4">
-      </video>
+      <!-- main.js picks the file: hero-1080.mp4 for large screens on fast connections, hero.mp4 (720p) otherwise -->
+      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/hero-poster.jpg" aria-hidden="true"
+             data-src-sd="/assets/video/hero.mp4" data-src-hd="/assets/video/hero-1080.mp4"></video>
       <div class="hero-content wrap">
         <h1>Mia<br>Katsaros</h1>
         <p class="roles"><span>Dancer</span><span>Choreographer</span><span>Teacher</span></p>

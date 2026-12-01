@@ -60,8 +60,9 @@ Tip: the page's colors are in the same `:root` block (`--accent` is the deep red
 | `contact.html` | `/contact` | Email, Instagram, contact form |
 
 - **Contact form:** paste the Formspree form ID into `FORMSPREE_ID` at the top of `assets/js/main.js`. While it's empty, the form opens the visitor's email app instead.
-- **Hero video:** `assets/video/hero.mp4` (720p, muted, ~5 MB) and `assets/video/hero-poster.jpg` (first frame, shown while loading). To swap the video, re-encode with:
+- **Hero video:** two muted versions. `main.js` gives `hero-1080.mp4` (1080p, ~11 MB) to screens at least 1024px wide on a fast connection, and `hero.mp4` (720p, ~5 MB) to phones and slow connections. `hero-poster.jpg` is the first frame, shown while loading. To swap the video, re-encode with:
   ```
+  ffmpeg -i input.mov -an -vf "scale=1920:-2,fps=24" -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart assets/video/hero-1080.mp4
   ffmpeg -i input.mov -an -vf "scale=1280:-2,fps=24" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart assets/video/hero.mp4
   ffmpeg -i assets/video/hero.mp4 -frames:v 1 -q:v 4 assets/video/hero-poster.jpg
   ```

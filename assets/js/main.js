@@ -38,6 +38,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const vToggle = document.querySelector(".video-toggle");
   if (video) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Choose 1080p only for large screens (desktop/laptop) on a fast connection; phones get 720p
+    if (video.dataset.srcSd) {
+      const conn = navigator.connection || {};
+      const screenPx = Math.max(screen.width || 0, screen.height || 0, window.innerWidth) * (window.devicePixelRatio || 1);
+      const bigScreen = window.innerWidth >= 1024 && screenPx >= 1700;
+      const fastNet = !conn.saveData && !/(^|-)(2g|3g)$/.test(conn.effectiveType || "");
+      video.src = bigScreen && fastNet ? video.dataset.srcHd : video.dataset.srcSd;
+      if (!reduce) video.play().catch(() => {}); // muted autoplay; ignore if the browser blocks it
+    }
+
     const setIcon = () => {
       if (!vToggle) return;
       vToggle.innerHTML = video.paused

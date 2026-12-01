@@ -2,3 +2,6 @@
 *.mov
 .claude/
 .vercel
+
+# Temporary comparison page
+preview-*.html
