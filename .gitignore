@@ -1,0 +1,4 @@
+# Raw source video stays out of the repo; only the compressed hero.mp4 is committed
+*.mov
+.claude/
+.vercel
