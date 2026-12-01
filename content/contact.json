@@ -1,0 +1,12 @@
+{
+  "description": "Contact Mia Katsaros for booking, collaboration, and casting inquiries.",
+  "eyebrow": "Booking & Inquiries",
+  "title": "Contact",
+  "intro": "For casting, choreography, collaboration, or teaching inquiries, reach out by email or send a message here.",
+  "subjectPlaceholder": "Casting, choreography, class…",
+  "sendButton": "Send Message",
+  "thankYou": "Thank you! Your message was sent. I'll be in touch soon.",
+  "nextEyebrow": "Back to",
+  "nextLabel": "Home",
+  "fonts": { "heading": "", "body": "" }
+}

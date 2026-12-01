@@ -1,0 +1,52 @@
+---
+layout: base.njk
+permalink: bio.html
+pageKey: bio
+bodyClass: page-bio
+navPath: /bio
+nextHref: /reel
+---
+  <main id="main" class="page">
+    <div class="wrap">
+      <div class="bio-grid">
+        <figure class="bio-photo reveal">
+          <img src="{{ d.headshot }}" alt="{{ d.headshotAlt }}">
+        </figure>
+
+        <div class="bio-text">
+          <header class="page-head reveal">
+            <p class="eyebrow">{{ d.eyebrow }}</p>
+            <h1>{{ d.title }}</h1>
+          </header>
+
+          <div class="reveal">
+            <p class="lede">{{ d.intro }}</p>
+            {{ d.body | safe }}
+
+            {%- if d.highlight.show %}
+            <div class="premiere">
+              <p class="eyebrow">{{ d.highlight.label }}</p>
+              <p class="display">{{ d.highlight.title }}</p>
+              <p class="muted" style="margin:8px 0 0">{{ d.highlight.details }}</p>
+            </div>
+            {%- endif %}
+          </div>
+
+          <section class="statement reveal" aria-labelledby="statement-title">
+            <p class="eyebrow" id="statement-title">{{ d.statementLabel }}</p>
+            <blockquote>
+              {{ d.statement | safe }}
+            </blockquote>
+          </section>
+        </div>
+      </div>
+
+      {%- if d.photos.length %}
+      <div class="photo-strip reveal" aria-label="Performance photos">
+        {%- for p in d.photos %}
+        <img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy">
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  </main>

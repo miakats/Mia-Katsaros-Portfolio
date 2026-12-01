@@ -1,0 +1,54 @@
+---
+layout: base.njk
+permalink: contact.html
+pageKey: contact
+bodyClass: page-contact
+navPath: /contact
+nextHref: /
+---
+  <main id="main" class="page">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <header class="page-head" style="margin-bottom:0">
+          <p class="eyebrow">{{ d.eyebrow }}</p>
+          <h1>{{ d.title }}</h1>
+        </header>
+        <p class="lede" style="margin-top:18px">{{ d.intro }}</p>
+        <ul class="contact-list">
+          <li>
+            <span class="label">Email</span>
+            <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+            <button class="copy-btn" type="button" data-copy="{{ settings.email }}">Copy</button>
+          </li>
+          <li>
+            <span class="label">Instagram</span>
+            <a href="https://www.instagram.com/{{ settings.instagram }}/" target="_blank" rel="noopener">@{{ settings.instagram }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form reveal" id="contact-form" novalidate data-thanks="{{ d.thankYou }}">
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="{{ d.subjectPlaceholder }}">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">{{ d.sendButton }}</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>

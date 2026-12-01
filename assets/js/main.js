@@ -1,12 +1,12 @@
 // ===== Mia Katsaros — site behavior =====
 
-// --- Settings you may need to change ---
-// Paste the form ID from Formspree here (the part after formspree.io/f/), e.g. "xyzabcd".
-// While it is empty, the contact form opens the visitor's email app instead.
-const FORMSPREE_ID = "xbgovwpo";
-const CONTACT_EMAIL = "mia.alexis.katsaros@gmail.com";
+// Email and Formspree ID come from Site settings (content/settings.json), via <body data-...>.
+// If the Formspree ID is empty, the contact form opens the visitor's email app instead.
 
 document.addEventListener("DOMContentLoaded", () => {
+  const FORMSPREE_ID = document.body.dataset.formspree || "";
+  const CONTACT_EMAIL = document.body.dataset.email || "";
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         status.classList.add("ok");
-        status.textContent = "Thank you! Your message was sent. I'll be in touch soon.";
+        status.textContent = form.dataset.thanks || "Thank you! Your message was sent.";
       } catch {
         status.classList.add("err");
         status.innerHTML = `Something went wrong. Please email me directly at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;

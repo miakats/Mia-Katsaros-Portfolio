@@ -5,3 +5,7 @@
 
 # Temporary comparison page
 preview-*.html
+
+# Build output and packages
+_site/
+node_modules/

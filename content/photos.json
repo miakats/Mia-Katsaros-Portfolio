@@ -1,0 +1,23 @@
+{
+  "description": "Headshots and dance photography of Mia Katsaros.",
+  "eyebrow": "Headshots & Movement",
+  "title": "Photos",
+  "headshotsTitle": "Headshots",
+  "downloadLabel": "Download headshot",
+  "headshots": [
+    { "image": "/assets/img/headshot.jpg", "alt": "Mia Katsaros headshot, smiling, white shirt" },
+    { "image": "/assets/img/headshot-2.jpg", "alt": "Mia Katsaros headshot leaning against a glass wall" }
+  ],
+  "galleryTitle": "Movement",
+  "gallery": [
+    { "image": "/assets/img/action-leap.png", "alt": "Mia mid-leap, one arm reaching up" },
+    { "image": "/assets/img/action-kick.png", "alt": "Mia holding a high standing extension" },
+    { "image": "/assets/img/action-tilt.png", "alt": "Mia in a tilt with her leg extended to the side" },
+    { "image": "/assets/img/action-lunge.png", "alt": "Mia in a deep lunge reaching upward" },
+    { "image": "/assets/img/action-curve.png", "alt": "Mia arching to the side, hands framing her head" },
+    { "image": "/assets/img/action-reach.png", "alt": "Mia stepping wide with one arm overhead" },
+    { "image": "/assets/img/action-sweep.png", "alt": "Mia sweeping low with arms extended forward" }
+  ],
+  "nextLabel": "Resume",
+  "fonts": { "heading": "", "body": "" }
+}

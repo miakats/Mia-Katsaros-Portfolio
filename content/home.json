@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Mia Katsaros | Dancer & Choreographer",
+  "description": "Mia Katsaros is a dancer, choreographer, and dance teacher, and a BFA Candidate in Dance at CSULB.",
+  "roles": ["Dancer", "Choreographer", "Teacher"],
+  "reelButton": "Watch Reel",
+  "resumeButton": "View Resume",
+  "quickLinks": [
+    { "title": "Bio", "text": "Background, training, and artist statement", "link": "/bio" },
+    { "title": "Reel", "text": "Performance and choreography", "link": "/reel" },
+    { "title": "Resume", "text": "Credits and training, with PDF download", "link": "/resume" },
+    { "title": "Contact", "text": "Booking and inquiries", "link": "/contact" }
+  ],
+  "fonts": { "heading": "", "body": "" }
+}

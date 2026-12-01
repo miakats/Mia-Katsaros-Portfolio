@@ -1,0 +1,68 @@
+<!doctype html>
+{#- Shared page frame: <head>, top menu, "Next" band, footer.
+    Page text comes from content/*.json (edited in Pages CMS). -#}
+{%- set s = settings -%}
+{%- set pageTitle = d.pageTitle or (d.title + " | " + s.name) -%}
+{%- set shareImage = (s.siteUrl | trimSlash) + s.shareImage -%}
+{%- set instagramUrl = "https://www.instagram.com/" + s.instagram + "/" -%}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ d.description }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ d.description }}">
+  <meta property="og:image" content="{{ shareImage }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {%- for href in s | fontLinks(d.fonts) %}
+  <link rel="stylesheet" href="{{ href }}">
+  {%- endfor %}
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>{{ s | settingsCss(bodyClass, d.fonts) | safe }}</style>
+</head>
+<body class="{{ bodyClass }}" data-email="{{ s.email }}" data-formspree="{{ s.formspreeId }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">{{ s.name }}</a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          {%- for item in [["/bio","Bio"],["/reel","Reel"],["/photos","Photos"],["/resume","Resume"],["/contact","Contact"]] %}
+          <li><a href="{{ item[0] }}"{% if item[0] == navPath %} aria-current="page"{% endif %}>{{ item[1] }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+{{ content | safe }}
+
+  {%- if nextHref %}
+  <a class="next" href="{{ nextHref }}">
+    <div class="wrap">
+      <div><p class="eyebrow">{{ d.nextEyebrow or "Next" }}</p><h2>{{ d.nextLabel }}</h2></div>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </div>
+  </a>
+  {%- endif %}
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span data-year>2026</span> {{ s.name }}</span>
+      <ul>
+        <li><a href="mailto:{{ s.email }}">Email</a></li>
+        <li><a href="{{ instagramUrl }}" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="{{ s.resumePdf }}" download>Resume PDF</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

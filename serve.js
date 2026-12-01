@@ -1,10 +1,10 @@
-// Local preview server: `node serve.js`, then open http://localhost:4321
+// Local preview server: `npm start` (builds, then serves _site/), then open http://localhost:4321
 // Mirrors Vercel's cleanUrls (/bio serves bio.html). Not used in production.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const root = __dirname;
+const root = path.join(__dirname, "_site");
 const port = Number(process.env.PORT) || 4321;
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",

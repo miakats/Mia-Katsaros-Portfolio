@@ -1,0 +1,21 @@
+{
+  "name": "Mia Katsaros",
+  "email": "mia.alexis.katsaros@gmail.com",
+  "instagram": "mia.katsaros",
+  "resumePdf": "/assets/docs/Mia-Katsaros-Resume.pdf",
+  "formspreeId": "xbgovwpo",
+  "siteUrl": "",
+  "shareImage": "/assets/img/headshot.jpg",
+  "colors": {
+    "background": "#f3f1ee",
+    "text": "#141414",
+    "accent": "#8b1e24",
+    "muted": "#5d5a57",
+    "lines": "#d9d5d0"
+  },
+  "headingFont": "Archivo Black",
+  "headingWeight": "400",
+  "headingCase": "uppercase",
+  "bodyFont": "Archivo",
+  "labelCase": "uppercase"
+}

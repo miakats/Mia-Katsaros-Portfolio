@@ -1,0 +1,46 @@
+---
+layout: base.njk
+permalink: photos.html
+pageKey: photos
+bodyClass: page-photos
+navPath: /photos
+nextHref: /resume
+---
+  <main id="main" class="page">
+    <div class="wrap">
+      <header class="page-head reveal">
+        <p class="eyebrow">{{ d.eyebrow }}</p>
+        <h1>{{ d.title }}</h1>
+      </header>
+
+      {%- if d.headshots.length %}
+      <div class="section-title reveal">
+        <h2>{{ d.headshotsTitle }}</h2>
+        <a class="text-link" href="{{ d.headshots[0].image }}" download="{{ settings.name | replace(' ', '-') }}-Headshot{{ d.headshots[0].image | ext }}">{{ d.downloadLabel }}</a>
+      </div>
+      <div class="headshots reveal">
+        {%- for p in d.headshots %}
+        <figure>
+          <button type="button" data-full="{{ p.image }}" aria-label="Enlarge headshot {{ loop.index }}">
+            <img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy">
+          </button>
+        </figure>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      <div class="section-title reveal"><h2>{{ d.galleryTitle }}</h2></div>
+      <div class="gallery reveal">
+        {%- for p in d.gallery %}
+        <figure><button type="button" data-full="{{ p.image }}" aria-label="Enlarge photo"><img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy"></button></figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </main>
+
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <img src="" alt="">
+    <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+  </dialog>

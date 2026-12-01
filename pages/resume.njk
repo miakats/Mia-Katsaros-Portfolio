@@ -1,0 +1,49 @@
+---
+layout: base.njk
+permalink: resume.html
+pageKey: resume
+bodyClass: page-resume
+navPath: /resume
+nextHref: /contact
+---
+  <main id="main" class="page">
+    <div class="wrap">
+      <header class="page-head resume-head reveal">
+        <div>
+          <p class="eyebrow">{{ d.eyebrow }}</p>
+          <h1>{{ d.title }}</h1>
+          {%- if d.stats.length %}
+          <ul class="stats">
+            {%- for st in d.stats %}
+            <li><b>{{ st.label }}</b>{{ st.value }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+        <a class="btn" href="{{ settings.resumePdf }}" download>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 1v10M3.5 6.5L8 11l4.5-4.5M2 15h12"/></svg>
+          {{ d.downloadLabel }}
+        </a>
+      </header>
+
+      {%- for sec in d.sections %}
+      <section class="resume-section reveal">
+        <h2>{{ sec.title }}</h2>
+        <table class="credits{% if sec.style == 'plain' %} plain{% endif %}">
+          <tbody>
+            {%- for r in sec.rows %}
+            <tr><td>{{ r.first }}</td>{% if r.second %}<td>{{ r.second }}</td>{% endif %}{% if r.third %}<td>{{ r.third }}</td>{% endif %}</tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </section>
+      {%- endfor %}
+
+      {%- if d.skills %}
+      <section class="resume-section reveal">
+        <h2>{{ d.skillsTitle }}</h2>
+        <p style="margin:0">{{ d.skills }}</p>
+      </section>
+      {%- endif %}
+    </div>
+  </main>

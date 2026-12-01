@@ -1,0 +1,34 @@
+---
+layout: base.njk
+permalink: reel.html
+pageKey: reel
+bodyClass: page-reel
+navPath: /reel
+nextHref: /photos
+---
+{%- set vid = d.youtube | youtubeId %}
+  <main id="main" class="page">
+    <div class="wrap">
+      <header class="page-head reveal">
+        <p class="eyebrow">{{ d.eyebrow }}</p>
+        <h1>{{ d.title }}</h1>
+      </header>
+
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ vid }}?rel=0&amp;modestbranding=1"
+          title="{{ d.videoTitle }}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+
+      <div class="reel-meta reveal">
+        <p>{{ d.fallbackText }} <a class="text-link" href="https://youtu.be/{{ vid }}" target="_blank" rel="noopener">Watch on YouTube</a></p>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="/resume">View Resume</a>
+          <a class="btn" href="/contact">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </main>
