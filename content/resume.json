@@ -8,6 +8,10 @@
       "value": "5′5″"
     },
     {
+      "label": "Weight",
+      "value": "130 lbs"
+    },
+    {
       "label": "Hair",
       "value": "Brown"
     },
@@ -57,8 +61,7 @@
           "second": "Rimmer/Salvador/Tellez/Roza",
           "third": "& when the heart opens vol. 4"
         }
-      ],
-      "text": ""
+      ]
     },
     {
       "title": "Screendance",
@@ -66,31 +69,25 @@
       "rows": [
         {
           "first": "WIRED",
-          "second": "Elaina Greenawalt",
-          "third": ""
+          "second": "Elaina Greenawalt"
         },
         {
           "first": "Stateside",
-          "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza",
-          "third": ""
+          "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza"
         },
         {
           "first": "Fidget",
-          "second": "Elise Conlay",
-          "third": ""
+          "second": "Elise Conlay"
         },
         {
           "first": "Firelight",
-          "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza",
-          "third": ""
+          "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza"
         },
         {
           "first": "I Just Found Out What Everybody Knows",
-          "second": "Elaina Greenawalt",
-          "third": ""
+          "second": "Elaina Greenawalt"
         }
-      ],
-      "text": ""
+      ]
     },
     {
       "title": "Choreography",
@@ -98,11 +95,9 @@
       "rows": [
         {
           "first": "to let you see me",
-          "second": "CSULB BFA Variance Concert",
-          "third": ""
+          "second": "CSULB BFA Variance Concert"
         }
-      ],
-      "text": ""
+      ]
     },
     {
       "title": "Training",
@@ -110,44 +105,33 @@
       "rows": [
         {
           "first": "Contemporary",
-          "second": "Sarah Chan, Ember Hopkins",
-          "third": ""
+          "second": "Sarah Chan, Ember Hopkins"
         },
         {
           "first": "Jazz",
-          "second": "Andrew Vaca, MJ Wolff, Gabby Bruno",
-          "third": ""
+          "second": "Andrew Vaca, MJ Wolff, Gabby Bruno"
         },
         {
           "first": "Street (Hip Hop & House)",
-          "second": "Danzel Thompson-Stout, Tsiambwom M. Akuchu",
-          "third": ""
+          "second": "Danzel Thompson-Stout, Tsiambwom M. Akuchu"
         },
         {
           "first": "Ballet",
-          "second": "Brenna Monroe-Cook, Sarah Chan",
-          "third": ""
+          "second": "Brenna Monroe-Cook, Sarah Chan"
         },
         {
           "first": "Composition",
-          "second": "Tsiambwom M. Akuchu, Andrew Vaca, Rebecca Lemme, Keith Johnson",
-          "third": ""
+          "second": "Tsiambwom M. Akuchu, Andrew Vaca, Rebecca Lemme, Keith Johnson"
         }
-      ],
-      "text": ""
+      ]
     }
   ],
   "skillsTitle": "Special Skills",
   "skills": "Certified Black Belt in Taekwondo, Beginner–Intermediate Acrobatics, Beginner Korean, Improvisation, Choreography",
-  "fonts": {
-    "heading": "",
-    "body": ""
-  },
   "next": {
     "show": true,
     "eyebrow": "Next",
     "label": "Get in touch",
     "link": "/contact"
-  },
-  "extraSections": []
+  }
 }
