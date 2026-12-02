@@ -65,20 +65,40 @@
       "heading": "On Stage",
       "photos": [
         {
+          "image": "/assets/img/img-2928.jpeg",
+          "alt": "Mia in You, Mog"
+        },
+        {
+          "image": "/assets/img/img-2931.jpeg",
+          "alt": "Mia in WIRED, Sniff"
+        },
+        {
           "image": "/assets/img/img-2927.jpeg",
           "alt": "Mia in Tree Pose"
         },
         {
-          "image": "/assets/img/img-2928.jpeg",
-          "alt": "Mia Mog"
+          "image": "/assets/img/img-2935.jpeg",
+          "alt": "Mia in You, Trudging"
         },
         {
-          "image": "/assets/img/img-2931.jpeg",
-          "alt": "Mia in Wired"
+          "image": "/assets/img/img-0003.jpeg",
+          "alt": "Mia in WIRED, Ticks"
+        },
+        {
+          "image": "/assets/img/img-2926.jpeg",
+          "alt": "Mia in You, Floor"
+        },
+        {
+          "image": "/assets/img/img-0013.jpeg",
+          "alt": "Mia in WIRED, Mog"
         },
         {
           "image": "/assets/img/img-2933.jpeg",
-          "alt": "Mia Solo"
+          "alt": "Mia in You, Solo"
+        },
+        {
+          "image": "/assets/img/img-2934.jpeg",
+          "alt": "Mia in You, Shirt Half On"
         }
       ],
       "layout": {
