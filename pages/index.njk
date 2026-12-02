@@ -24,13 +24,15 @@ navPath: /
       <button class="video-toggle" type="button" aria-label="Pause background video"></button>
     </section>
 
+    {%- if d.quickLinks and d.quickLinks.length %}
     <nav class="quick" aria-label="Explore">
       {%- for q in d.quickLinks %}
       <a href="{{ q.link }}">
         <span class="num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
         <h2>{{ q.title }}</h2>
-        <p>{{ q.text }}</p>
+        {%- if q.text %}<p>{{ q.text }}</p>{% endif %}
       </a>
       {%- endfor %}
     </nav>
+    {%- endif %}
   </main>
