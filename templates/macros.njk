@@ -1,0 +1,57 @@
+{#- Shared building blocks used by the pages -#}
+
+{#- A group of photos. layout = the group's layout settings from the editor. zoom = open in the lightbox on click. -#}
+{% macro photos(list, layout, zoom=true, extraClass="") %}
+{%- if list and list.length %}
+<div {{ layout | picsAttrs(extraClass) | safe }}>
+  {%- for p in list %}{% if p.image %}
+  <figure>{% if zoom %}<button type="button" data-full="{{ p.image }}" aria-label="Enlarge photo"><img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy"></button>{% else %}<img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy">{% endif %}</figure>
+  {%- endif %}{% endfor %}
+</div>
+{%- endif %}
+{% endmacro %}
+
+{#- Page-builder sections (any page's "Extra sections", and every new page).
+    Each item has _block = text | photos | video | buttons | highlight. -#}
+{% macro extraSections(list) %}
+{%- for x in list %}
+{%- set kind = x._block or "text" %}
+<section class="extra-block extra-{{ kind }} reveal">
+  {%- if x.heading %}<h2>{{ x.heading }}</h2>{% endif %}
+  {%- if kind == "text" %}
+  <div class="rich">{{ x.text | safe }}</div>
+  {%- elif kind == "photos" %}
+  {{ photos(x.photos, x.layout, x.zoom !== false) }}
+  {%- elif kind == "video" %}{% set vid = x.youtube | youtubeId %}{% if vid %}
+  <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ vid }}?rel=0&amp;modestbranding=1" title="{{ x.heading or 'Video' }}" loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  {%- if x.caption %}<p class="muted" style="margin-top:12px">{{ x.caption }}</p>{% endif %}
+  {%- endif %}
+  {%- elif kind == "buttons" %}
+  {{ buttons(x.buttons) }}
+  {%- elif kind == "highlight" %}
+  <div class="premiere">
+    {%- if x.label %}<p class="eyebrow">{{ x.label }}</p>{% endif %}
+    <p class="display">{{ x.title }}</p>
+    {%- if x.details %}<p class="muted" style="margin:8px 0 0">{{ x.details }}</p>{% endif %}
+  </div>
+  {%- endif %}
+</section>
+{%- endfor %}
+{% endmacro %}
+
+{#- A row of buttons: [{text, link, style}] -#}
+{% macro buttons(list, defaultStyle="solid") %}
+{%- if list and list.length %}
+<div class="btn-row">
+  {%- for b in list %}{% if b.text %}
+  {%- set st = b.style or defaultStyle %}
+  <a class="btn{% if st == 'outline' %} btn-outline{% elif st == 'light' %} btn-light{% elif st == 'outline-light' %} btn-ghost-light{% endif %}" href="{{ b.link or '/' }}"{% if b.link | isExternal %} target="_blank" rel="noopener"{% endif %}{% if b.link | isFile %} download{% endif %}>
+    {%- if b.playIcon %}<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>{% endif %}
+    {{ b.text }}
+  </a>
+  {%- endif %}{% endfor %}
+</div>
+{%- endif %}
+{% endmacro %}

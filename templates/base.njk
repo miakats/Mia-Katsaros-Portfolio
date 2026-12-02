@@ -1,10 +1,16 @@
 <!doctype html>
 {#- Shared page frame: <head>, top menu, "Next" band, footer.
-    Page text comes from content/*.json (edited in Pages CMS). -#}
+    Everything here comes from content/settings.json and the page's own content file (edited in Pages CMS). -#}
 {%- set s = settings -%}
-{%- set pageTitle = d.pageTitle or (d.title + " | " + s.name) -%}
-{%- set shareImage = (s.siteUrl | trimSlash) + s.shareImage -%}
-{%- set instagramUrl = "https://www.instagram.com/" + s.instagram + "/" -%}
+{%- set pageTitle = d.pageTitle or ((d.title or "") + " | " + s.name) -%}
+{%- set shareImage = (s.siteUrl | trimSlash) + (s.shareImage or "/assets/img/headshot.jpg") -%}
+{%- set menu = s.menu or [] -%}
+{%- set footer = s.footerLinks or [] -%}
+{%- set nx = d.next or {} -%}
+{%- set nextShow = nx.show if (nx.show === true or nx.show === false) else true -%}
+{%- set nextLink = nx.link or nextHref -%}
+{%- set nextLabel = nx.label or d.nextLabel -%}
+{%- set nextEyebrow = nx.eyebrow or d.nextEyebrow or "Next" -%}
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -15,27 +21,27 @@
   <meta property="og:description" content="{{ d.description }}">
   <meta property="og:image" content="{{ shareImage }}">
   <meta property="og:type" content="website">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {%- for href in s | fontLinks(d.fonts) %}
   <link rel="stylesheet" href="{{ href }}">
   {%- endfor %}
   <link rel="stylesheet" href="/assets/css/style.css">
-  <style>{{ s | settingsCss(bodyClass, d.fonts) | safe }}</style>
+  <style>{{ s | settingsCss(bodyClass, d.fonts, pageCss) | safe }}</style>
 </head>
 <body class="{{ bodyClass }}" data-email="{{ s.email }}" data-formspree="{{ s.formspreeId }}">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">{{ s.name }}</a>
+      <a class="brand" href="/">{{ s.brand or s.name }}</a>
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul>
-          {%- for item in [["/bio","Bio"],["/reel","Reel"],["/photos","Photos"],["/resume","Resume"],["/contact","Contact"]] %}
-          <li><a href="{{ item[0] }}"{% if item[0] == navPath %} aria-current="page"{% endif %}>{{ item[1] }}</a></li>
-          {%- endfor %}
+          {%- for item in menu %}{% if item.label %}
+          <li><a href="{{ item.link }}"{% if item.link == navPath %} aria-current="page"{% endif %}{% if item.link | isExternal %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a></li>
+          {%- endif %}{% endfor %}
         </ul>
       </nav>
     </div>
@@ -43,10 +49,17 @@
 
 {{ content | safe }}
 
-  {%- if nextHref %}
-  <a class="next" href="{{ nextHref }}">
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <img src="" alt="">
+    <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+  </dialog>
+
+  {%- if nextShow and nextLink and nextLabel %}
+  <a class="next" href="{{ nextLink }}">
     <div class="wrap">
-      <div><p class="eyebrow">{{ d.nextEyebrow or "Next" }}</p><h2>{{ d.nextLabel }}</h2></div>
+      <div><p class="eyebrow">{{ nextEyebrow }}</p><h2>{{ nextLabel }}</h2></div>
       <span class="arrow" aria-hidden="true">&rarr;</span>
     </div>
   </a>
@@ -54,11 +67,12 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>&copy; <span data-year>2026</span> {{ s.name }}</span>
+      <span>{% if s.footerText %}{{ s.footerText }}{% else %}&copy; <span data-year>2026</span> {{ s.name }}{% endif %}</span>
       <ul>
-        <li><a href="mailto:{{ s.email }}">Email</a></li>
-        <li><a href="{{ instagramUrl }}" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="{{ s.resumePdf }}" download>Resume PDF</a></li>
+        {%- for f in footer %}{% if f.label %}
+        {%- set href = f | resolveLink(s) %}
+        <li><a href="{{ href }}"{% if href | isExternal %} target="_blank" rel="noopener"{% endif %}{% if href | isFile %} download{% endif %}>{{ f.label }}</a></li>
+        {%- endif %}{% endfor %}
       </ul>
     </div>
   </footer>

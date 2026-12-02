@@ -28,5 +28,26 @@
       "alt": "Mia Katsaros in a deep lunge reaching upward"
     }
   ],
-  "nextLabel": "Watch the reel"
+  "photoSide": "left",
+  "photosLayout": {
+    "style": "grid",
+    "columns": 3,
+    "tabletColumns": 3,
+    "phoneColumns": 3,
+    "spacing": 12,
+    "shape": "3:4",
+    "crop": "center"
+  },
+  "photosZoom": false,
+  "next": {
+    "show": true,
+    "eyebrow": "Next",
+    "label": "Watch the reel",
+    "link": "/reel"
+  },
+  "extraSections": [],
+  "fonts": {
+    "heading": "",
+    "body": ""
+  }
 }

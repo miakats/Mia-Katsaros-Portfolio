@@ -45,5 +45,34 @@
       "alt": "Mia in a deep lunge reaching upward"
     }
   ],
-  "nextLabel": "Resume"
+  "order": "headshots-first",
+  "headshotsLayout": {
+    "style": "grid",
+    "columns": 2,
+    "tabletColumns": 2,
+    "phoneColumns": 2,
+    "spacing": 16,
+    "shape": "4:5",
+    "crop": "top"
+  },
+  "galleryLayout": {
+    "style": "staggered",
+    "columns": 3,
+    "tabletColumns": 2,
+    "phoneColumns": 1,
+    "spacing": 16,
+    "shape": "original",
+    "crop": "center"
+  },
+  "next": {
+    "show": true,
+    "eyebrow": "Next",
+    "label": "Resume",
+    "link": "/resume"
+  },
+  "extraSections": [],
+  "fonts": {
+    "heading": "",
+    "body": ""
+  }
 }

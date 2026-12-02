@@ -1,0 +1,6 @@
+---
+permalink: favicon.svg
+eleventyExcludeFromCollections: true
+---
+{%- set icon = settings.tabIcon or "MK" -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="{{ settings.colors.text | safeColor('#141414') }}"/><text x="32" y="43" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="{{ 28 if icon | length < 3 else 20 }}" fill="#ffffff">{{ icon | initials | safe }}</text><rect x="12" y="50" width="40" height="4" fill="{{ settings.colors.accent | safeColor('#8b1e24') }}"/></svg>

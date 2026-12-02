@@ -26,20 +26,43 @@ Static site built with Eleventy from simple content files, hosted on Vercel, edi
 ### Common changes
 | To change… | Where in Pages CMS |
 |---|---|
-| Bio or artist statement | **Bio** (use the toolbar for *italics* and **bold**) |
+| Menu: rename, reorder, add, remove | **Site settings** → Top menu |
+| Footer links and text | **Site settings** → Footer links / Footer text |
+| Colors, fonts, capitalization, sizes | **Site settings** (colors are hex codes like `#8b1e24`) |
+| Tab icon letters ("MK") | **Site settings** → Browser tab icon letters |
+| Email, Instagram, resume PDF | **Site settings** (updates every page at once) |
+| Home video, its darkening, name, buttons | **Home** |
+| Bio text, headshot (and which side), photo row | **Bio** |
+| Reel video and the buttons under it | **Reel** |
+| Photo order, columns, spacing, shape, crop | **Photos / Gallery** → each group's **Layout** |
 | A resume line | **Resume** → Sections → open the section → Rows |
-| The downloadable resume PDF | **Site settings** → Resume PDF → upload the new PDF |
-| Photos | **Photos** (or the photo row on **Bio**) → add an item → upload |
-| Reel video | **Reel** → paste the new YouTube link |
-| Email, Instagram | **Site settings** (updates every page at once) |
-| Colors | **Site settings** → Colors (hex codes like `#8b1e24`; search "color picker" on Google to find one) |
-| ALL CAPS on or off | **Site settings** → Heading capitalization / Menu, button and label capitalization |
-| Fonts for the whole site | **Site settings** → Heading font / Paragraph font: type the exact name from fonts.google.com |
-| Fonts for one page | That page → **Fonts for this page only** (leave blank to use the site fonts) |
+| Contact list, form labels, button and messages | **Contact** |
+| The big dark "Next" link at the bottom | Each page → **"Next" band** |
+| Extra text, photos, videos, buttons on any page | That page → **Extra sections** |
+| A whole new page | **New pages** → New entry. Then add it to **Site settings → Top menu** |
 
-**Note on capitalization:** headings are typed in normal case and *displayed* in capitals by the setting. Type text normally ("Watch the reel"), and the setting decides how it looks.
+### Photo layouts
+Every photo group has a **Layout**:
+- **Style:** *Staggered* keeps each photo's own shape (collage). *Grid* lines photos up in even rows.
+- **Columns** for computer, tablet and phone.
+- **Space between photos** in pixels.
+- **Photo shape:** `original`, or width:height like `1:1` (square), `4:5` (portrait), `3:2` (landscape). Photos are cropped to fit.
+- **When cropping, keep:** top, middle or bottom.
 
-**Note on fonts:** heavy display fonts (Archivo Black, Anton, Bebas Neue) look right with Heading thickness **Normal**. Regular fonts (Montserrat, Inter, Poppins) need **Bold** or **Black** for the bold look.
+### New pages
+- The title becomes the address: "Workshops" → `/workshops`. Names already used by built-in pages (Bio, Reel, Photos, Resume, Contact) are skipped, so pick a different title.
+- Build the page from **Sections**: text, photos, YouTube videos, buttons and highlight boxes, in any order (drag to reorder).
+- Turn **Published** off to hide a page without deleting it.
+- A new page doesn't show in the menu until you add it under **Site settings → Top menu** with its address.
+
+### Good to know
+- **Capitalization:** type text normally; the capitalization settings decide how it looks.
+- **Emptying a field:** labels you empty (like "Name" on the form) come back as the default. To hide something, use its **Show** switch.
+- **Fonts:** heavy display fonts (Archivo Black, Anton, Bebas Neue) look right with Heading thickness **Normal**; regular fonts (Montserrat, Inter) need **Bold** or **Black**.
+- **Videos:** compress before uploading (free HandBrake app, or an online MP4 compressor) to under ~10 MB, or the home page will load slowly.
+
+### What still needs code
+Fundamentally new designs or behaviors (a new kind of section, animations, a different header style), the built-in pages' own section order and addresses, and anything outside the site (domain and hosting on Vercel, where form emails go on Formspree).
 
 ---
 
@@ -49,6 +72,8 @@ Static site built with Eleventy from simple content files, hosted on Vercel, edi
 | Path | What |
 |---|---|
 | `content/*.json` | All page text and settings (what Pages CMS edits) |
+| `content/newpages/*.json` | Extra pages made in Pages CMS; file name = address. Built by `pages/newpage.njk` |
+| `templates/macros.njk` | Photo groups, buttons and page-builder sections (`_block`: text, photos, video, buttons, highlight) |
 | `pages/*.njk` | Page layouts (one per page) |
 | `templates/base.njk` | Shared head, menu, "Next" band, footer |
 | `assets/css/style.css` | Styles; the **Settings** block at the top has the defaults, which `content/settings.json` overrides |
@@ -59,6 +84,8 @@ Static site built with Eleventy from simple content files, hosted on Vercel, edi
 URLs: `/`, `/bio`, `/reel`, `/photos`, `/resume`, `/contact` (`cleanUrls` in `vercel.json`).
 
 - **Contact form:** Formspree ID is in Site settings (`formspreeId`). If empty, the form opens the visitor's email app instead.
+- **Pages CMS drops empty fields** when saving, so templates treat a missing label as its default, and use explicit `show` booleans for hiding.
+- **Favicon** is generated from Site settings (`pages/favicon.njk` → `/favicon.svg`).
 - **Fonts** load from Google Fonts automatically, based on the names in settings (one `<link>` per font, built in `eleventy.config.cjs`).
 - **Hero video:** `main.js` gives `hero-1080.mp4` (~11 MB) to screens at least 1024px wide on a fast connection and `hero.mp4` (720p, ~5 MB) otherwise. To swap the video, re-encode with:
   ```

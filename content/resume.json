@@ -3,9 +3,18 @@
   "eyebrow": "Performance Resume",
   "title": "Resume",
   "stats": [
-    { "label": "Height", "value": "5′5″" },
-    { "label": "Hair", "value": "Brown" },
-    { "label": "Eyes", "value": "Brown" }
+    {
+      "label": "Height",
+      "value": "5′5″"
+    },
+    {
+      "label": "Hair",
+      "value": "Brown"
+    },
+    {
+      "label": "Eyes",
+      "value": "Brown"
+    }
   ],
   "downloadLabel": "Download PDF",
   "sections": [
@@ -13,47 +22,132 @@
       "title": "Performance",
       "style": "credits",
       "rows": [
-        { "first": "Halftime Show", "second": "Jane Carter", "third": "Levi’s Stadium" },
-        { "first": "WIRED", "second": "Elaina Greenawalt", "third": "& when the heart opens vol. 3" },
-        { "first": "You", "second": "Maya Sabbah", "third": "CSULB Contemporary Concert" },
-        { "first": "Living Carcass", "second": "Eva Anderson", "third": "CSULB Contemporary Concert" },
-        { "first": "Fidget", "second": "Elise Conlay", "third": "CSULB BFA Variance Concert" },
-        { "first": "Nemesis", "second": "Rimmer/Salvador/Tellez/Roza", "third": "Maxt Out Dance Competition" },
-        { "first": "Aperture", "second": "Rimmer/Salvador/Tellez/Roza", "third": "& when the heart opens vol. 4" }
-      ]
+        {
+          "first": "Halftime Show",
+          "second": "Jane Carter",
+          "third": "Levi’s Stadium"
+        },
+        {
+          "first": "WIRED",
+          "second": "Elaina Greenawalt",
+          "third": "& when the heart opens vol. 3"
+        },
+        {
+          "first": "You",
+          "second": "Maya Sabbah",
+          "third": "CSULB Contemporary Concert"
+        },
+        {
+          "first": "Living Carcass",
+          "second": "Eva Anderson",
+          "third": "CSULB Contemporary Concert"
+        },
+        {
+          "first": "Fidget",
+          "second": "Elise Conlay",
+          "third": "CSULB BFA Variance Concert"
+        },
+        {
+          "first": "Nemesis",
+          "second": "Rimmer/Salvador/Tellez/Roza",
+          "third": "Maxt Out Dance Competition"
+        },
+        {
+          "first": "Aperture",
+          "second": "Rimmer/Salvador/Tellez/Roza",
+          "third": "& when the heart opens vol. 4"
+        }
+      ],
+      "text": ""
     },
     {
       "title": "Screendance",
       "style": "credits",
       "rows": [
-        { "first": "WIRED", "second": "Elaina Greenawalt", "third": "" },
-        { "first": "Stateside", "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza", "third": "" },
-        { "first": "Fidget", "second": "Elise Conlay", "third": "" },
-        { "first": "Firelight", "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza", "third": "" },
-        { "first": "I Just Found Out What Everybody Knows", "second": "Elaina Greenawalt", "third": "" }
-      ]
+        {
+          "first": "WIRED",
+          "second": "Elaina Greenawalt",
+          "third": ""
+        },
+        {
+          "first": "Stateside",
+          "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza",
+          "third": ""
+        },
+        {
+          "first": "Fidget",
+          "second": "Elise Conlay",
+          "third": ""
+        },
+        {
+          "first": "Firelight",
+          "second": "Robert Rimmer, Lyssy Salvador, Carolyn Tellez, Danny Roza",
+          "third": ""
+        },
+        {
+          "first": "I Just Found Out What Everybody Knows",
+          "second": "Elaina Greenawalt",
+          "third": ""
+        }
+      ],
+      "text": ""
     },
     {
       "title": "Choreography",
       "style": "credits",
       "rows": [
-        { "first": "to let you see me", "second": "CSULB BFA Variance Concert", "third": "" }
-      ]
+        {
+          "first": "to let you see me",
+          "second": "CSULB BFA Variance Concert",
+          "third": ""
+        }
+      ],
+      "text": ""
     },
     {
       "title": "Training",
       "style": "plain",
       "rows": [
-        { "first": "Contemporary", "second": "Sarah Chan, Ember Hopkins", "third": "" },
-        { "first": "Jazz", "second": "Andrew Vaca, MJ Wolff, Gabby Bruno", "third": "" },
-        { "first": "Street (Hip Hop & House)", "second": "Danzel Thompson-Stout, Tsiambwom M. Akuchu", "third": "" },
-        { "first": "Ballet", "second": "Brenna Monroe-Cook, Sarah Chan", "third": "" },
-        { "first": "Composition", "second": "Tsiambwom M. Akuchu, Andrew Vaca, Rebecca Lemme, Keith Johnson", "third": "" }
-      ]
+        {
+          "first": "Contemporary",
+          "second": "Sarah Chan, Ember Hopkins",
+          "third": ""
+        },
+        {
+          "first": "Jazz",
+          "second": "Andrew Vaca, MJ Wolff, Gabby Bruno",
+          "third": ""
+        },
+        {
+          "first": "Street (Hip Hop & House)",
+          "second": "Danzel Thompson-Stout, Tsiambwom M. Akuchu",
+          "third": ""
+        },
+        {
+          "first": "Ballet",
+          "second": "Brenna Monroe-Cook, Sarah Chan",
+          "third": ""
+        },
+        {
+          "first": "Composition",
+          "second": "Tsiambwom M. Akuchu, Andrew Vaca, Rebecca Lemme, Keith Johnson",
+          "third": ""
+        }
+      ],
+      "text": ""
     }
   ],
   "skillsTitle": "Special Skills",
   "skills": "Certified Black Belt in Taekwondo, Beginner–Intermediate Acrobatics, Beginner Korean, Improvisation, Choreography",
-  "nextLabel": "Get in touch",
-  "fonts": { "heading": "", "body": "" }
+  "fonts": {
+    "heading": "",
+    "body": ""
+  },
+  "next": {
+    "show": true,
+    "eyebrow": "Next",
+    "label": "Get in touch",
+    "link": "/contact"
+  },
+  "extraSections": []
 }

@@ -6,41 +6,38 @@ bodyClass: page-photos
 navPath: /photos
 nextHref: /resume
 ---
+{%- from "macros.njk" import photos, extraSections -%}
+{%- set dl = d.headshots[0].image if (d.headshots and d.headshots.length) else "" -%}
+{%- set headshotBlock -%}
+  {%- if d.headshots and d.headshots.length %}
+      <div class="section-title reveal">
+        {%- if d.headshotsTitle %}<h2>{{ d.headshotsTitle }}</h2>{% endif %}
+        {%- if d.downloadLabel and dl %}<a class="text-link" href="{{ dl }}" download="{{ settings.name | replace(' ', '-') }}-Headshot{{ dl | ext }}">{{ d.downloadLabel }}</a>{% endif %}
+      </div>
+      {{ photos(d.headshots, d.headshotsLayout or {style: "grid", columns: 2, tabletColumns: 2, phoneColumns: 2, shape: "4:5", crop: "top"}, true, "reveal") }}
+  {%- endif %}
+{%- endset -%}
+{%- set galleryBlock -%}
+  {%- if d.gallery and d.gallery.length %}
+      {%- if d.galleryTitle %}<div class="section-title reveal"><h2>{{ d.galleryTitle }}</h2></div>{% endif %}
+      {{ photos(d.gallery, d.galleryLayout or {style: "staggered", columns: 3, tabletColumns: 2, phoneColumns: 1}, true, "reveal") }}
+  {%- endif %}
+{%- endset %}
   <main id="main" class="page">
     <div class="wrap">
       <header class="page-head reveal">
-        <p class="eyebrow">{{ d.eyebrow }}</p>
+        {%- if d.eyebrow %}<p class="eyebrow">{{ d.eyebrow }}</p>{% endif %}
         <h1>{{ d.title }}</h1>
       </header>
 
-      {%- if d.headshots.length %}
-      <div class="section-title reveal">
-        <h2>{{ d.headshotsTitle }}</h2>
-        <a class="text-link" href="{{ d.headshots[0].image }}" download="{{ settings.name | replace(' ', '-') }}-Headshot{{ d.headshots[0].image | ext }}">{{ d.downloadLabel }}</a>
-      </div>
-      <div class="headshots reveal">
-        {%- for p in d.headshots %}
-        <figure>
-          <button type="button" data-full="{{ p.image }}" aria-label="Enlarge headshot {{ loop.index }}">
-            <img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy">
-          </button>
-        </figure>
-        {%- endfor %}
-      </div>
+      {%- if d.order == "gallery-first" %}
+      {{ galleryBlock | safe }}
+      {{ headshotBlock | safe }}
+      {%- else %}
+      {{ headshotBlock | safe }}
+      {{ galleryBlock | safe }}
       {%- endif %}
 
-      <div class="section-title reveal"><h2>{{ d.galleryTitle }}</h2></div>
-      <div class="gallery reveal">
-        {%- for p in d.gallery %}
-        <figure><button type="button" data-full="{{ p.image }}" aria-label="Enlarge photo"><img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy"></button></figure>
-        {%- endfor %}
-      </div>
+      {{ extraSections(d.extraSections) }}
     </div>
   </main>
-
-  <dialog class="lightbox" aria-label="Photo viewer">
-    <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
-    <img src="" alt="">
-    <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
-  </dialog>

@@ -6,6 +6,32 @@
     "Choreographer",
     "Artist"
   ],
-  "reelButton": "Watch Reel",
-  "resumeButton": "View Resume"
+  "heroName": "",
+  "nameOnTwoLines": true,
+  "buttons": [
+    {
+      "text": "Watch Reel",
+      "link": "/reel",
+      "style": "light",
+      "playIcon": true
+    },
+    {
+      "text": "View Resume",
+      "link": "/resume",
+      "style": "outline-light",
+      "playIcon": false
+    }
+  ],
+  "quickLinks": [],
+  "video": {
+    "video": "/assets/video/hero.mp4",
+    "videoHD": "/assets/video/hero-1080.mp4",
+    "poster": "/assets/video/hero-poster.jpg",
+    "darkness": 100
+  },
+  "extraSections": [],
+  "fonts": {
+    "heading": "",
+    "body": ""
+  }
 }

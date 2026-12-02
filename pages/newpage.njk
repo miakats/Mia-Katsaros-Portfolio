@@ -1,0 +1,24 @@
+---
+layout: base.njk
+pagination:
+  data: collections.extraPages
+  size: 1
+  alias: np
+permalink: "{{ np.slug }}.html"
+bodyClass: page-extra
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  navPath: "/{{ np.slug }}"
+---
+{#- One page per file in content/newpages/ (Pages CMS → "New pages"). The file name is the address. -#}
+{%- from "macros.njk" import extraSections -%}
+  <main id="main" class="page">
+    <div class="wrap">
+      <header class="page-head reveal">
+        {%- if d.eyebrow %}<p class="eyebrow">{{ d.eyebrow }}</p>{% endif %}
+        <h1>{{ d.title }}</h1>
+        {%- if d.intro %}<p class="lede" style="max-width:62ch">{{ d.intro }}</p>{% endif %}
+      </header>
+      {{ extraSections(d.sections) }}
+    </div>
+  </main>

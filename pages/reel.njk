@@ -6,14 +6,17 @@ bodyClass: page-reel
 navPath: /reel
 nextHref: /photos
 ---
+{%- from "macros.njk" import buttons, extraSections -%}
 {%- set vid = d.youtube | youtubeId %}
   <main id="main" class="page">
     <div class="wrap">
       <header class="page-head reveal">
-        <p class="eyebrow">{{ d.eyebrow }}</p>
+        {%- if d.eyebrow %}<p class="eyebrow">{{ d.eyebrow }}</p>{% endif %}
         <h1>{{ d.title }}</h1>
+        {%- if d.intro %}<p class="lede" style="max-width:62ch">{{ d.intro }}</p>{% endif %}
       </header>
 
+      {%- if vid %}
       <div class="video-frame">
         <iframe
           src="https://www.youtube-nocookie.com/embed/{{ vid }}?rel=0&amp;modestbranding=1"
@@ -22,13 +25,15 @@ nextHref: /photos
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen></iframe>
       </div>
+      {%- endif %}
 
       <div class="reel-meta reveal">
-        <p>{{ d.fallbackText }} <a class="text-link" href="https://youtu.be/{{ vid }}" target="_blank" rel="noopener">Watch on YouTube</a></p>
-        <div class="btn-row">
-          <a class="btn btn-outline" href="/resume">View Resume</a>
-          <a class="btn" href="/contact">Get in Touch</a>
-        </div>
+        {%- if vid and d.showYoutubeLink !== false %}
+        <p>{{ d.fallbackText }} <a class="text-link" href="https://youtu.be/{{ vid }}" target="_blank" rel="noopener">{{ d.youtubeLinkText or "Watch on YouTube" }}</a></p>
+        {%- else %}<span></span>{% endif %}
+        {{ buttons(d.buttons) }}
       </div>
+
+      {{ extraSections(d.extraSections) }}
     </div>
   </main>

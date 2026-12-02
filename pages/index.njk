@@ -5,21 +5,22 @@ pageKey: home
 bodyClass: page-home home
 navPath: /
 ---
+{%- from "macros.njk" import buttons, extraSections -%}
+{%- set v = d.video or {} -%}
+{%- set sd = v.video or "/assets/video/hero.mp4" -%}
+{%- set hd = v.videoHD or (sd if v.video else "/assets/video/hero-1080.mp4") -%}
+{%- set poster = v.poster or "/assets/video/hero-poster.jpg" -%}
   <main id="main">
-    <section class="hero" aria-label="Introduction">
-      <!-- main.js picks the file: hero-1080.mp4 for large screens on fast connections, hero.mp4 (720p) otherwise -->
-      <video autoplay muted loop playsinline preload="auto" poster="/assets/video/hero-poster.jpg" aria-hidden="true"
-             data-src-sd="/assets/video/hero.mp4" data-src-hd="/assets/video/hero-1080.mp4"></video>
+    <section class="hero" aria-label="Introduction" style="--hero-dark:{{ ((v.darkness if v.darkness !== undefined else 100) / 100) }}">
+      <!-- main.js picks the file: the HD video for large screens on fast connections, the regular one otherwise -->
+      <video autoplay muted loop playsinline preload="auto" poster="{{ poster }}" aria-hidden="true"
+             data-src-sd="{{ sd }}" data-src-hd="{{ hd }}"></video>
       <div class="hero-content wrap">
-        <h1>{{ settings.name | nameBreak | safe }}</h1>
+        <h1>{{ (d.heroName or settings.name) | nameBreak(d.nameOnTwoLines) | safe }}</h1>
+        {%- if d.roles and d.roles.length %}
         <p class="roles">{% for r in d.roles %}<span>{{ r }}</span>{% endfor %}</p>
-        <div class="btn-row">
-          <a class="btn btn-light" href="/reel">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
-            {{ d.reelButton }}
-          </a>
-          <a class="btn btn-ghost-light" href="/resume">{{ d.resumeButton }}</a>
-        </div>
+        {%- endif %}
+        {{ buttons(d.buttons, "light") }}
       </div>
       <button class="video-toggle" type="button" aria-label="Pause background video"></button>
     </section>
@@ -34,5 +35,9 @@ navPath: /
       </a>
       {%- endfor %}
     </nav>
+    {%- endif %}
+
+    {%- if d.extraSections and d.extraSections.length %}
+    <div class="wrap" style="padding-bottom: clamp(56px, 8vw, 104px)">{{ extraSections(d.extraSections) }}</div>
     {%- endif %}
   </main>

@@ -6,13 +6,14 @@ bodyClass: page-resume
 navPath: /resume
 nextHref: /contact
 ---
+{%- from "macros.njk" import extraSections -%}
   <main id="main" class="page">
     <div class="wrap">
       <header class="page-head resume-head reveal">
         <div>
-          <p class="eyebrow">{{ d.eyebrow }}</p>
+          {%- if d.eyebrow %}<p class="eyebrow">{{ d.eyebrow }}</p>{% endif %}
           <h1>{{ d.title }}</h1>
-          {%- if d.stats.length %}
+          {%- if d.stats and d.stats.length %}
           <ul class="stats">
             {%- for st in d.stats %}
             <li><b>{{ st.label }}</b>{{ st.value }}</li>
@@ -20,22 +21,27 @@ nextHref: /contact
           </ul>
           {%- endif %}
         </div>
+        {%- if d.downloadLabel %}
         <a class="btn" href="{{ settings.resumePdf }}" download>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 1v10M3.5 6.5L8 11l4.5-4.5M2 15h12"/></svg>
           {{ d.downloadLabel }}
         </a>
+        {%- endif %}
       </header>
 
       {%- for sec in d.sections %}
       <section class="resume-section reveal">
         <h2>{{ sec.title }}</h2>
-        <table class="credits{% if sec.style == 'plain' %} plain{% endif %}">
+        {%- if sec.rows and sec.rows.length %}
+        <table class="credits{% if sec.style == 'plain' %} plain{% elif sec.style == 'normal' %} normal{% endif %}">
           <tbody>
             {%- for r in sec.rows %}
             <tr><td>{{ r.first }}</td>{% if r.second %}<td>{{ r.second }}</td>{% endif %}{% if r.third %}<td>{{ r.third }}</td>{% endif %}</tr>
             {%- endfor %}
           </tbody>
         </table>
+        {%- endif %}
+        {%- if sec.text %}<p style="margin:{{ '12px' if (sec.rows and sec.rows.length) else '0' }} 0 0">{{ sec.text }}</p>{% endif %}
       </section>
       {%- endfor %}
 
@@ -45,5 +51,7 @@ nextHref: /contact
         <p style="margin:0">{{ d.skills }}</p>
       </section>
       {%- endif %}
+
+      {{ extraSections(d.extraSections) }}
     </div>
   </main>

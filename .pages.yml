@@ -1,5 +1,5 @@
 # Pages CMS editor setup (app.pagescms.org). Defines the forms Mia sees.
-# Each page's form edits one file in content/. Saving commits to GitHub and Vercel republishes.
+# Each form edits one file in content/. Saving commits to GitHub and Vercel republishes.
 
 media:
   - name: images
@@ -13,6 +13,12 @@ media:
     input: assets/docs
     output: /assets/docs
     extensions: [pdf]
+  - name: videos
+    label: Videos
+    input: assets/video
+    output: /assets/video
+    extensions: [mp4, webm]
+    rename: safe
 
 components:
   pageFonts:
@@ -22,6 +28,7 @@ components:
     fields:
       - { name: heading, label: Heading font, type: string }
       - { name: body, label: Paragraph font, type: string }
+
   photo:
     type: object
     fields:
@@ -31,21 +38,140 @@ components:
         type: string
         description: A few words describing the photo, read aloud to blind visitors and shown if the image fails to load.
 
+  layout:
+    label: Layout
+    type: object
+    fields:
+      - name: style
+        label: Style
+        type: select
+        description: Staggered keeps each photo's own shape, stacked in columns like a collage. Grid lines photos up in even rows.
+        options:
+          values:
+            - { value: staggered, label: Staggered (collage) }
+            - { value: grid, label: Grid (even rows) }
+      - { name: columns, label: Columns on a computer, type: number, options: { min: 1, max: 8 } }
+      - { name: tabletColumns, label: Columns on a tablet, type: number, options: { min: 1, max: 8 } }
+      - { name: phoneColumns, label: Columns on a phone, type: number, options: { min: 1, max: 4 } }
+      - { name: spacing, label: Space between photos (pixels), type: number, options: { min: 0, max: 80 } }
+      - name: shape
+        label: Photo shape
+        type: string
+        description: "Width:height. original = each photo's own shape. Examples: 1:1 square, 4:5 or 3:4 portrait, 3:2 or 16:9 landscape, 2:3 tall. Photos are cropped to fit."
+        pattern: { regex: '^(original|\d+(\.\d+)?\s*[:/]\s*\d+(\.\d+)?)$', message: "Use original, or two numbers like 4:5" }
+      - name: crop
+        label: When cropping, keep
+        type: select
+        options:
+          values:
+            - { value: top, label: The top (faces in headshots) }
+            - { value: center, label: The middle }
+            - { value: bottom, label: The bottom }
+
+  nextBand:
+    label: '"Next" band (the big dark link above the footer)'
+    type: object
+    fields:
+      - { name: show, label: Show it, type: boolean }
+      - { name: eyebrow, label: Small label, type: string }
+      - { name: label, label: Big text, type: string }
+      - { name: link, label: Goes to, type: string, description: "A page address like /bio, /reel, /photos, /resume, /contact, / (home), a new page's address, or a full https:// link." }
+
+  button:
+    type: object
+    fields:
+      - { name: text, label: Text, type: string }
+      - { name: link, label: Goes to, type: string, description: "A page address like /reel or /contact, a full https:// link, or a file like /assets/docs/Mia-Katsaros-Resume.pdf (downloads it)." }
+      - name: style
+        label: Style
+        type: select
+        options:
+          values:
+            - { value: solid, label: Solid dark }
+            - { value: outline, label: Outline dark }
+            - { value: light, label: Solid white (for the home video) }
+            - { value: outline-light, label: Outline white (for the home video) }
+      - { name: playIcon, label: Show a play ▶ icon, type: boolean }
+
+  sections:
+    label: Extra sections (optional, shown at the bottom of the page)
+    description: Add any mix of text, photos, videos, buttons and highlight boxes. Drag to reorder.
+    type: block
+    list: true
+    blocks:
+      - name: text
+        label: Text
+        fields:
+          - { name: heading, label: Heading (optional), type: string }
+          - { name: text, label: Text, type: rich-text, options: { format: html, media: images, switcher: false } }
+      - name: photos
+        label: Photos
+        fields:
+          - { name: heading, label: Heading (optional), type: string }
+          - { name: photos, label: Photos, component: photo, list: { collapsible: { collapsed: true, summary: "{alt}" } } }
+          - { name: layout, component: layout }
+          - { name: zoom, label: Enlarge when clicked, type: boolean, default: true }
+      - name: video
+        label: YouTube video
+        fields:
+          - { name: heading, label: Heading (optional), type: string }
+          - { name: youtube, label: YouTube link, type: string }
+          - { name: caption, label: Caption (optional), type: string }
+      - name: buttons
+        label: Buttons
+        fields:
+          - { name: heading, label: Heading (optional), type: string }
+          - { name: buttons, label: Buttons, component: button, list: { collapsible: { collapsed: true, summary: "{text}" } } }
+      - name: highlight
+        label: Highlight box (like the choreographic debut)
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: details, label: Details, type: string }
+
 content:
+  # ---------------------------------------------------------------- SITE SETTINGS
   - name: settings
     label: Site settings
     type: file
     path: content/settings.json
     format: json
     fields:
-      - { name: name, label: Name, type: string, required: true, description: Shown as the big name on the home page and at the top of every page. }
-      - { name: email, label: Email, type: string, required: true }
+      - { name: name, label: Name, type: string, required: true, description: Your name on the home page, in browser tab titles and in the footer. }
+      - { name: brand, label: Name in the top-left corner, type: string }
+      - { name: email, label: Email, type: string, required: true, description: Used everywhere on the site that says Email. }
       - { name: instagram, label: Instagram handle, type: string, description: "Without the @, e.g. mia.katsaros" }
       - name: resumePdf
         label: Resume PDF
         type: file
         options: { media: documents }
-        description: Used by every Download Resume button.
+        description: Used by every Download Resume button and link.
+      - name: menu
+        label: Top menu
+        description: Rename, reorder (drag), add or remove menu items. Links can be a page address (/bio, /reel, /photos, /resume, /contact, or a new page's address) or a full https:// link.
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{label} → {link}" } }
+        fields:
+          - { name: label, label: Text, type: string }
+          - { name: link, label: Goes to, type: string }
+      - name: footerLinks
+        label: Footer links
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{label}" } }
+        fields:
+          - { name: label, label: Text, type: string }
+          - name: kind
+            label: Type
+            type: select
+            description: Email, Instagram and Resume follow Site settings automatically. Choose Other link to type your own address below.
+            options:
+              values:
+                - { value: email, label: Email }
+                - { value: instagram, label: Instagram }
+                - { value: resume, label: Resume PDF }
+                - { value: custom, label: Other link }
+          - { name: link, label: Address (Other link only), type: string }
+      - { name: footerText, label: Footer text, type: string, description: "Leave blank for © (year) and your name." }
       - name: colors
         label: Colors
         description: "Hex codes like #8b1e24. Find one by searching 'color picker' on Google and copying the HEX value."
@@ -53,9 +179,10 @@ content:
         fields:
           - { name: background, label: Page background, type: string, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: "Use a hex code like #f3f1ee" } }
           - { name: text, label: Main text and dark sections, type: string, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: "Use a hex code like #141414" } }
-          - { name: accent, label: Accent (buttons, links, red lines), type: string, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: "Use a hex code like #8b1e24" } }
+          - { name: accent, label: Accent (buttons, links, colored lines), type: string, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: "Use a hex code like #8b1e24" } }
           - { name: muted, label: Grey secondary text, type: string, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: "Use a hex code like #5d5a57" } }
           - { name: lines, label: Thin divider lines, type: string, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: "Use a hex code like #d9d5d0" } }
+          - { name: formBox, label: Contact form box, type: string, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: "Use a hex code like #ffffff" } }
       - { name: headingFont, label: Heading font, type: string, description: "Exact name of a font on fonts.google.com, e.g. Archivo Black, Anton, Montserrat." }
       - name: headingWeight
         label: Heading thickness
@@ -84,10 +211,19 @@ content:
             - { value: uppercase, label: ALL CAPS }
             - { value: capitalize, label: Capitalize Each Word }
             - { value: none, label: As typed }
+      - name: sizes
+        label: Sizes
+        type: object
+        fields:
+          - { name: headingSize, label: Heading size (%), type: number, options: { min: 50, max: 200 }, description: 100 = normal. 120 makes every heading 20% bigger. }
+          - { name: textSize, label: Paragraph text size (pixels), type: number, options: { min: 12, max: 26 }, description: Normal is 17. }
+          - { name: pageWidth, label: Maximum page width (pixels), type: number, options: { min: 700, max: 2000 }, description: Normal is 1160. Bigger spreads content wider on large screens. }
+      - { name: tabIcon, label: Browser tab icon letters, type: string, options: { maxlength: 3 }, description: "1 to 3 letters, e.g. MK" }
       - { name: formspreeId, label: Formspree form ID, type: string, description: "The code after formspree.io/f/ in the form link. Leave as is unless you make a new form." }
-      - { name: siteUrl, label: Website address, type: string, description: "e.g. https://miakatsaros.com (no slash at the end). Makes the headshot show when the link is shared in texts." }
+      - { name: siteUrl, label: Website address, type: string, description: "e.g. https://mia-katsaros-portfolio.vercel.app (no slash at the end). Makes the image below show when the link is shared in texts." }
       - { name: shareImage, label: Image shown when the link is shared, type: image }
 
+  # ---------------------------------------------------------------- HOME
   - name: home
     label: Home
     type: file
@@ -96,9 +232,18 @@ content:
     fields:
       - { name: pageTitle, label: Browser tab title, type: string }
       - { name: description, label: Search engine description, type: text }
+      - { name: heroName, label: Big name over the video, type: string, description: Leave blank to use the Name from Site settings. }
+      - { name: nameOnTwoLines, label: Split the name onto two lines, type: boolean }
       - { name: roles, label: Roles under your name, type: string, list: true }
-      - { name: reelButton, label: Reel button text, type: string }
-      - { name: resumeButton, label: Resume button text, type: string }
+      - { name: buttons, label: Buttons over the video, component: button, list: { collapsible: { collapsed: true, summary: "{text}" } } }
+      - name: video
+        label: Background video
+        type: object
+        fields:
+          - { name: video, label: Video, type: file, options: { media: videos }, description: "MP4, ideally under 10 MB (compress it first, e.g. with the free HandBrake app or an online MP4 compressor). Muted and looped automatically." }
+          - { name: videoHD, label: Higher-quality video for big screens (optional), type: file, options: { media: videos }, description: "If you replace the video above, replace or clear this too, or computers will keep showing the old one." }
+          - { name: poster, label: Still image shown while loading, type: image, description: Ideally the video's first frame. }
+          - { name: darkness, label: Darkening over the video (%), type: number, options: { min: 0, max: 200 }, description: "100 = normal, 0 = none, higher = darker (makes white text easier to read)." }
       - name: quickLinks
         label: Boxes under the video
         type: object
@@ -106,18 +251,11 @@ content:
         fields:
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: string }
-          - name: link
-            label: Goes to
-            type: select
-            options:
-              values:
-                - { value: /bio, label: Bio }
-                - { value: /reel, label: Reel }
-                - { value: /photos, label: Photos }
-                - { value: /resume, label: Resume }
-                - { value: /contact, label: Contact }
+          - { name: link, label: Goes to, type: string, description: "e.g. /bio, /reel, /photos, /resume, /contact" }
+      - { name: extraSections, component: sections }
       - { name: fonts, component: pageFonts }
 
+  # ---------------------------------------------------------------- BIO
   - name: bio
     label: Bio
     type: file
@@ -125,15 +263,22 @@ content:
     format: json
     fields:
       - { name: description, label: Search engine description, type: text }
-      - { name: eyebrow, label: Small red line above the title, type: string }
+      - { name: eyebrow, label: Small colored line above the title, type: string }
       - { name: title, label: Page title, type: string }
-      - { name: headshot, label: Headshot, type: image }
+      - { name: headshot, label: Headshot, type: image, description: Remove it to make the text full width. }
       - { name: headshotAlt, label: Headshot description, type: string }
+      - name: photoSide
+        label: Headshot side
+        type: select
+        options:
+          values:
+            - { value: left, label: Left }
+            - { value: right, label: Right }
       - { name: intro, label: First paragraph (larger text), type: text }
       - name: body
         label: Bio
         type: rich-text
-        options: { format: html, media: false, switcher: false }
+        options: { format: html, media: images, switcher: false }
       - name: highlight
         label: Highlighted box (choreographic debut)
         type: object
@@ -146,12 +291,16 @@ content:
       - name: statement
         label: Artist statement
         type: rich-text
-        description: Bold text appears in the heading font.
+        description: Bold text appears in the heading font. Empty it to hide the dark box.
         options: { format: html, media: false, switcher: false }
-      - { name: photos, label: Photo row at the bottom (3 look best), component: photo, list: { collapsible: { collapsed: true, summary: "{alt}" } } }
-      - { name: nextLabel, label: '"Next" band text', type: string }
+      - { name: photos, label: Photo row at the bottom, component: photo, list: { collapsible: { collapsed: true, summary: "{alt}" } } }
+      - { name: photosLayout, label: Photo row layout, component: layout }
+      - { name: photosZoom, label: Enlarge photos when clicked, type: boolean }
+      - { name: extraSections, component: sections }
+      - { name: next, component: nextBand }
       - { name: fonts, component: pageFonts }
 
+  # ---------------------------------------------------------------- REEL
   - name: reel
     label: Reel
     type: file
@@ -159,31 +308,48 @@ content:
     format: json
     fields:
       - { name: description, label: Search engine description, type: text }
-      - { name: eyebrow, label: Small red line above the title, type: string }
+      - { name: eyebrow, label: Small colored line above the title, type: string }
       - { name: title, label: Page title, type: string }
-      - { name: youtube, label: YouTube link, type: string, required: true, description: "Paste the video's link, e.g. https://youtu.be/PI2Usi3B12Y" }
+      - { name: intro, label: Text under the title (optional), type: text }
+      - { name: youtube, label: YouTube link, type: string, description: "Paste the video's link, e.g. https://youtu.be/PI2Usi3B12Y" }
       - { name: videoTitle, label: Video description, type: string }
-      - { name: fallbackText, label: Text before the "Watch on YouTube" link, type: string }
-      - { name: nextLabel, label: '"Next" band text', type: string }
+      - { name: showYoutubeLink, label: Show the "Watch on YouTube" line, type: boolean }
+      - { name: fallbackText, label: Text before the YouTube link, type: string }
+      - { name: youtubeLinkText, label: YouTube link text, type: string }
+      - { name: buttons, label: Buttons under the video, component: button, list: { collapsible: { collapsed: true, summary: "{text}" } } }
+      - { name: extraSections, component: sections }
+      - { name: next, component: nextBand }
       - { name: fonts, component: pageFonts }
 
+  # ---------------------------------------------------------------- PHOTOS
   - name: photos
-    label: Photos
+    label: Photos / Gallery
     type: file
     path: content/photos.json
     format: json
     fields:
       - { name: description, label: Search engine description, type: text }
-      - { name: eyebrow, label: Small red line above the title, type: string }
+      - { name: eyebrow, label: Small colored line above the title, type: string }
       - { name: title, label: Page title, type: string }
+      - name: order
+        label: Which group comes first
+        type: select
+        options:
+          values:
+            - { value: headshots-first, label: Headshots first }
+            - { value: gallery-first, label: Gallery first }
       - { name: headshotsTitle, label: Headshots heading, type: string }
-      - { name: downloadLabel, label: Download link text, type: string, description: Downloads the first headshot. }
-      - { name: headshots, label: Headshots (the first one is the download), component: photo, list: { collapsible: { collapsed: true, summary: "{alt}" } } }
+      - { name: downloadLabel, label: Download link text, type: string, description: Downloads the first headshot. Empty it to hide the link. }
+      - { name: headshots, label: Headshots, component: photo, list: { collapsible: { collapsed: true, summary: "{alt}" } } }
+      - { name: headshotsLayout, label: Headshots layout, component: layout }
       - { name: galleryTitle, label: Gallery heading, type: string }
       - { name: gallery, label: Gallery photos, component: photo, list: { collapsible: { collapsed: true, summary: "{alt}" } } }
-      - { name: nextLabel, label: '"Next" band text', type: string }
+      - { name: galleryLayout, label: Gallery layout, component: layout }
+      - { name: extraSections, component: sections }
+      - { name: next, component: nextBand }
       - { name: fonts, component: pageFonts }
 
+  # ---------------------------------------------------------------- RESUME
   - name: resume
     label: Resume
     type: file
@@ -191,7 +357,7 @@ content:
     format: json
     fields:
       - { name: description, label: Search engine description, type: text }
-      - { name: eyebrow, label: Small red line above the title, type: string }
+      - { name: eyebrow, label: Small colored line above the title, type: string }
       - { name: title, label: Page title, type: string }
       - name: stats
         label: Stats (height, hair, eyes…)
@@ -200,7 +366,7 @@ content:
         fields:
           - { name: label, label: Label, type: string }
           - { name: value, label: Value, type: string }
-      - { name: downloadLabel, label: Download button text (the PDF itself is in Site settings), type: string }
+      - { name: downloadLabel, label: Download button text, type: string, description: The PDF itself is in Site settings. Empty this to hide the button. }
       - name: sections
         label: Sections
         type: object
@@ -214,6 +380,7 @@ content:
               values:
                 - { value: credits, label: Italic (titles of works) }
                 - { value: plain, label: Bold (categories, e.g. Training) }
+                - { value: normal, label: Normal }
           - name: rows
             label: Rows
             type: object
@@ -222,11 +389,14 @@ content:
               - { name: first, label: First column (e.g. title of the work), type: string }
               - { name: second, label: Second column (e.g. choreographer), type: string }
               - { name: third, label: Third column (e.g. venue, optional), type: string }
+          - { name: text, label: Text under the rows (optional), type: text, description: For sections that are a sentence instead of a table, like Special Skills. }
       - { name: skillsTitle, label: Skills heading, type: string }
-      - { name: skills, label: Skills, type: text }
-      - { name: nextLabel, label: '"Next" band text', type: string }
+      - { name: skills, label: Skills, type: text, description: Empty it to hide the Skills section. }
+      - { name: extraSections, component: sections }
+      - { name: next, component: nextBand }
       - { name: fonts, component: pageFonts }
 
+  # ---------------------------------------------------------------- CONTACT
   - name: contact
     label: Contact
     type: file
@@ -234,12 +404,69 @@ content:
     format: json
     fields:
       - { name: description, label: Search engine description, type: text }
-      - { name: eyebrow, label: Small red line above the title, type: string }
+      - { name: eyebrow, label: Small colored line above the title, type: string }
       - { name: title, label: Page title, type: string }
-      - { name: intro, label: Intro text, type: text, description: Email and Instagram are set in Site settings. }
-      - { name: subjectPlaceholder, label: Grey hint in the Subject box, type: string }
-      - { name: sendButton, label: Send button text, type: string }
-      - { name: thankYou, label: Message shown after sending, type: string }
-      - { name: nextEyebrow, label: '"Next" band small label', type: string }
-      - { name: nextLabel, label: '"Next" band text', type: string }
+      - { name: intro, label: Intro text, type: text }
+      - name: contactItems
+        label: Contact list
+        description: Email and Instagram fill themselves in from Site settings. Add Other links for anything else (TikTok, agency, phone as tel:+15555555555).
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{label}" } }
+        fields:
+          - { name: label, label: Small label, type: string }
+          - name: kind
+            label: Type
+            type: select
+            options:
+              values:
+                - { value: email, label: Email }
+                - { value: instagram, label: Instagram }
+                - { value: custom, label: Other link }
+          - { name: text, label: Text shown (optional for Email and Instagram), type: string }
+          - { name: link, label: Address (Other link only), type: string }
+          - { name: copy, label: Show a Copy button, type: boolean }
+      - { name: copyText, label: Copy button text, type: string }
+      - { name: copiedText, label: Text after copying, type: string }
+      - name: form
+        label: Contact form
+        type: object
+        fields:
+          - { name: show, label: Show the form, type: boolean }
+          - { name: nameLabel, label: Name label, type: string }
+          - { name: emailLabel, label: Email label, type: string }
+          - { name: showSubject, label: Show the Subject box, type: boolean }
+          - { name: subjectLabel, label: Subject label, type: string }
+          - { name: subjectHint, label: Grey hint in the Subject box, type: string }
+          - { name: messageLabel, label: Message label, type: string }
+          - { name: messageHint, label: Grey hint in the Message box, type: string }
+          - { name: sendButton, label: Send button text, type: string }
+          - { name: sendingText, label: Text while sending, type: string }
+          - { name: thankYou, label: Message after sending, type: string }
+          - { name: errorText, label: Message if sending fails (your email is added after it), type: string }
+      - { name: extraSections, component: sections }
+      - { name: next, component: nextBand }
+      - { name: fonts, component: pageFonts }
+
+  # ---------------------------------------------------------------- NEW PAGES
+  - name: newpages
+    label: New pages
+    type: collection
+    path: content/newpages
+    exclude: [.gitkeep]
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, published]
+      primary: title
+    fields:
+      - { name: title, label: Page title, type: string, required: true, description: "Also becomes the address: 'Workshops' → /workshops. Add it to the Top menu in Site settings to link it." }
+      - { name: published, label: Published, type: boolean, default: true, description: Turn off to hide the page without deleting it. }
+      - { name: description, label: Search engine description, type: text }
+      - { name: eyebrow, label: Small colored line above the title, type: string }
+      - { name: intro, label: Text under the title, type: text }
+      - name: sections
+        label: Sections
+        description: Build the page from text, photos, videos, buttons and highlight boxes, in any order. Drag to reorder.
+        component: sections
+      - { name: next, component: nextBand }
       - { name: fonts, component: pageFonts }

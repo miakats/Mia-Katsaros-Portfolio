@@ -6,47 +6,48 @@ bodyClass: page-bio
 navPath: /bio
 nextHref: /reel
 ---
+{%- from "macros.njk" import photos, extraSections -%}
+{%- set hl = d.highlight or {} -%}
   <main id="main" class="page">
     <div class="wrap">
-      <div class="bio-grid">
+      <div class="bio-grid{% if not d.headshot %} no-photo{% elif d.photoSide == 'right' %} photo-right{% endif %}">
+        {%- if d.headshot %}
         <figure class="bio-photo reveal">
           <img src="{{ d.headshot }}" alt="{{ d.headshotAlt }}">
         </figure>
+        {%- endif %}
 
         <div class="bio-text">
           <header class="page-head reveal">
-            <p class="eyebrow">{{ d.eyebrow }}</p>
+            {%- if d.eyebrow %}<p class="eyebrow">{{ d.eyebrow }}</p>{% endif %}
             <h1>{{ d.title }}</h1>
           </header>
 
           <div class="reveal">
-            <p class="lede">{{ d.intro }}</p>
+            {%- if d.intro %}<p class="lede">{{ d.intro }}</p>{% endif %}
             {{ d.body | safe }}
 
-            {%- if d.highlight.show %}
+            {%- if hl.show and hl.title %}
             <div class="premiere">
-              <p class="eyebrow">{{ d.highlight.label }}</p>
-              <p class="display">{{ d.highlight.title }}</p>
-              <p class="muted" style="margin:8px 0 0">{{ d.highlight.details }}</p>
+              {%- if hl.label %}<p class="eyebrow">{{ hl.label }}</p>{% endif %}
+              <p class="display">{{ hl.title }}</p>
+              {%- if hl.details %}<p class="muted" style="margin:8px 0 0">{{ hl.details }}</p>{% endif %}
             </div>
             {%- endif %}
           </div>
 
+          {%- if d.statement %}
           <section class="statement reveal" aria-labelledby="statement-title">
             <p class="eyebrow" id="statement-title">{{ d.statementLabel }}</p>
             <blockquote>
               {{ d.statement | safe }}
             </blockquote>
           </section>
+          {%- endif %}
         </div>
       </div>
 
-      {%- if d.photos.length %}
-      <div class="photo-strip reveal" aria-label="Performance photos">
-        {%- for p in d.photos %}
-        <img src="{{ p.image }}" alt="{{ p.alt }}" loading="lazy">
-        {%- endfor %}
-      </div>
-      {%- endif %}
+      {{ photos(d.photos, d.photosLayout or {style: "grid", columns: 3, tabletColumns: 3, phoneColumns: 3, spacing: 12, shape: "3:4"}, d.photosZoom, "bio-strip reveal") }}
+      {{ extraSections(d.extraSections) }}
     </div>
   </main>

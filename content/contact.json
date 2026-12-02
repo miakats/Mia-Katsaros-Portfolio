@@ -3,10 +3,47 @@
   "eyebrow": "Booking & Inquiries",
   "title": "Contact",
   "intro": "For casting, choreography, collaboration, or teaching inquiries, reach out by email or send a message here.",
-  "subjectPlaceholder": "Casting, choreography, class…",
-  "sendButton": "Send Message",
-  "thankYou": "Thank you! Your message was sent. I'll be in touch soon.",
-  "nextEyebrow": "Back to",
-  "nextLabel": "Home",
-  "fonts": { "heading": "", "body": "" }
+  "fonts": {
+    "heading": "",
+    "body": ""
+  },
+  "contactItems": [
+    {
+      "label": "Email",
+      "kind": "email",
+      "text": "",
+      "link": "",
+      "copy": true
+    },
+    {
+      "label": "Instagram",
+      "kind": "instagram",
+      "text": "",
+      "link": "",
+      "copy": false
+    }
+  ],
+  "copyText": "Copy",
+  "copiedText": "Copied",
+  "form": {
+    "show": true,
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "showSubject": true,
+    "subjectLabel": "Subject",
+    "subjectHint": "Casting, choreography, class…",
+    "messageLabel": "Message",
+    "messageHint": "",
+    "sendButton": "Send Message",
+    "sendingText": "Sending…",
+    "thankYou": "Thank you! Your message was sent. I'll be in touch soon.",
+    "errorText": "Something went wrong. Please email me directly at"
+  },
+  "next": {
+    "show": true,
+    "eyebrow": "Back to",
+    "label": "Home",
+    "link": "/"
+  },
+  "extraSections": []
 }

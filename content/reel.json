@@ -5,5 +5,32 @@
   "youtube": "https://youtu.be/PI2Usi3B12Y",
   "videoTitle": "Mia Katsaros Performance Reel",
   "fallbackText": "Can't see the video?",
-  "nextLabel": "Gallery"
+  "intro": "",
+  "youtubeLinkText": "Watch on YouTube",
+  "buttons": [
+    {
+      "text": "View Resume",
+      "link": "/resume",
+      "style": "outline",
+      "playIcon": false
+    },
+    {
+      "text": "Get in Touch",
+      "link": "/contact",
+      "style": "solid",
+      "playIcon": false
+    }
+  ],
+  "next": {
+    "show": true,
+    "eyebrow": "Next",
+    "label": "Gallery",
+    "link": "/photos"
+  },
+  "extraSections": [],
+  "fonts": {
+    "heading": "",
+    "body": ""
+  },
+  "showYoutubeLink": true
 }

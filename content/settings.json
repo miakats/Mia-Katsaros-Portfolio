@@ -1,20 +1,69 @@
 {
   "name": "Mia Katsaros",
+  "brand": "Mia Katsaros",
   "email": "mia.alexis.katsaros@gmail.com",
   "instagram": "mia.katsaros",
   "resumePdf": "/assets/docs/Mia-Katsaros-Resume.pdf",
+  "menu": [
+    {
+      "label": "Bio",
+      "link": "/bio"
+    },
+    {
+      "label": "Reel",
+      "link": "/reel"
+    },
+    {
+      "label": "Gallery",
+      "link": "/photos"
+    },
+    {
+      "label": "Resume",
+      "link": "/resume"
+    },
+    {
+      "label": "Contact",
+      "link": "/contact"
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Email",
+      "kind": "email",
+      "link": ""
+    },
+    {
+      "label": "Instagram",
+      "kind": "instagram",
+      "link": ""
+    },
+    {
+      "label": "Resume PDF",
+      "kind": "resume",
+      "link": ""
+    }
+  ],
+  "footerText": "",
   "colors": {
     "background": "#f3f1ee",
     "text": "#141414",
     "accent": "#c73458",
     "muted": "#5d5a57",
-    "lines": "#d9d5d0"
+    "lines": "#d9d5d0",
+    "formBox": "#ffffff"
   },
   "headingFont": "Archivo Black",
   "headingWeight": "400",
   "headingCase": "uppercase",
   "bodyFont": "Archivo",
   "labelCase": "uppercase",
+  "sizes": {
+    "headingSize": 100,
+    "textSize": 17,
+    "pageWidth": 1160
+  },
+  "tabIcon": "MK",
   "formspreeId": "xbgovwpo",
+  "siteUrl": "",
   "shareImage": "/assets/img/headshot.jpg"
 }

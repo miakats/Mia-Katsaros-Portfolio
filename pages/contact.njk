@@ -6,49 +6,63 @@ bodyClass: page-contact
 navPath: /contact
 nextHref: /
 ---
+{%- from "macros.njk" import extraSections -%}
+{%- set f = d.form or {} -%}
+{%- set items = d.contactItems or [] -%}
+{%- set showForm = f.show if (f.show === true or f.show === false) else true -%}
   <main id="main" class="page">
-    <div class="wrap contact-grid">
+    <div class="wrap{% if showForm %} contact-grid{% endif %}">
       <div class="reveal">
         <header class="page-head" style="margin-bottom:0">
-          <p class="eyebrow">{{ d.eyebrow }}</p>
+          {%- if d.eyebrow %}<p class="eyebrow">{{ d.eyebrow }}</p>{% endif %}
           <h1>{{ d.title }}</h1>
         </header>
-        <p class="lede" style="margin-top:18px">{{ d.intro }}</p>
+        {%- if d.intro %}<p class="lede" style="margin-top:18px">{{ d.intro }}</p>{% endif %}
         <ul class="contact-list">
+          {%- for it in items %}
+          {%- set href = it | resolveLink(settings) %}
+          {%- set text = it | resolveText(settings) %}
           <li>
-            <span class="label">Email</span>
-            <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>
-            <button class="copy-btn" type="button" data-copy="{{ settings.email }}">Copy</button>
+            {%- if it.label %}<span class="label">{{ it.label }}</span>{% endif %}
+            <a href="{{ href }}"{% if href | isExternal %} target="_blank" rel="noopener"{% endif %}>{{ text }}</a>
+            {%- if it.copy %}
+            <button class="copy-btn" type="button" data-copy="{{ settings.email if it.kind == 'email' else text }}" data-copied="{{ d.copiedText or 'Copied' }}">{{ d.copyText or "Copy" }}</button>
+            {%- endif %}
           </li>
-          <li>
-            <span class="label">Instagram</span>
-            <a href="https://www.instagram.com/{{ settings.instagram }}/" target="_blank" rel="noopener">@{{ settings.instagram }}</a>
-          </li>
+          {%- endfor %}
         </ul>
       </div>
 
-      <form class="form reveal" id="contact-form" novalidate data-thanks="{{ d.thankYou }}">
+      {%- if showForm %}
+      <form class="form reveal" id="contact-form" novalidate
+            data-thanks="{{ f.thankYou or d.thankYou }}" data-sending="{{ f.sendingText or 'Sending…' }}" data-error="{{ f.errorText or 'Something went wrong. Please email me directly at' }}">
         <div class="field-row">
           <div class="field">
-            <label for="name">Name</label>
+            <label for="name">{{ f.nameLabel or "Name" }}</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="email">Email</label>
+            <label for="email">{{ f.emailLabel or "Email" }}</label>
             <input id="email" name="email" type="email" autocomplete="email" required>
           </div>
         </div>
+        {%- if f.showSubject !== false %}
         <div class="field">
-          <label for="subject">Subject</label>
-          <input id="subject" name="subject" type="text" placeholder="{{ d.subjectPlaceholder }}">
+          <label for="subject">{{ f.subjectLabel or "Subject" }}</label>
+          <input id="subject" name="subject" type="text" placeholder="{{ f.subjectHint or d.subjectPlaceholder }}">
         </div>
+        {%- endif %}
         <div class="field">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" required></textarea>
+          <label for="message">{{ f.messageLabel or "Message" }}</label>
+          <textarea id="message" name="message" required{% if f.messageHint %} placeholder="{{ f.messageHint }}"{% endif %}></textarea>
         </div>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit">{{ d.sendButton }}</button>
+        <button class="btn" type="submit">{{ f.sendButton or d.sendButton or "Send Message" }}</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
+      {%- endif %}
     </div>
+    {%- if d.extraSections and d.extraSections.length %}
+    <div class="wrap">{{ extraSections(d.extraSections) }}</div>
+    {%- endif %}
   </main>

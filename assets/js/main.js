@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
         const old = btn.textContent;
-        btn.textContent = "Copied";
+        btn.textContent = btn.dataset.copied || "Copied";
         setTimeout(() => (btn.textContent = old), 1600);
       } catch { /* clipboard unavailable; the email link still works */ }
     });
@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       btn.disabled = true;
       status.className = "form-status";
-      status.textContent = "Sending…";
+      status.textContent = form.dataset.sending || "Sending…";
       try {
         const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
           method: "POST",
@@ -142,7 +142,11 @@ document.addEventListener("DOMContentLoaded", () => {
         status.textContent = form.dataset.thanks || "Thank you! Your message was sent.";
       } catch {
         status.classList.add("err");
-        status.innerHTML = `Something went wrong. Please email me directly at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
+        status.textContent = (form.dataset.error || "Something went wrong. Please email me directly at") + " ";
+        const a = document.createElement("a");
+        a.href = `mailto:${CONTACT_EMAIL}`;
+        a.textContent = CONTACT_EMAIL;
+        status.append(a);
       } finally {
         btn.disabled = false;
       }
