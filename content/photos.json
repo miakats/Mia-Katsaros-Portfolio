@@ -2,6 +2,7 @@
   "description": "Headshots and dance photography of Mia Katsaros.",
   "eyebrow": "Headshots & Movement",
   "title": "Gallery",
+  "order": "headshots-first",
   "headshotsTitle": "Headshots",
   "downloadLabel": "Download headshot",
   "headshots": [
@@ -14,6 +15,15 @@
       "alt": "Mia Katsaros headshot leaning against a glass wall"
     }
   ],
+  "headshotsLayout": {
+    "style": "grid",
+    "columns": 2,
+    "tabletColumns": 2,
+    "phoneColumns": 2,
+    "spacing": 16,
+    "shape": "4:5",
+    "crop": "top"
+  },
   "galleryTitle": "Movement",
   "gallery": [
     {
@@ -45,18 +55,8 @@
       "alt": "Mia in a deep lunge reaching upward"
     }
   ],
-  "order": "headshots-first",
-  "headshotsLayout": {
-    "style": "grid",
-    "columns": 2,
-    "tabletColumns": 2,
-    "phoneColumns": 2,
-    "spacing": 16,
-    "shape": "4:5",
-    "crop": "top"
-  },
   "galleryLayout": {
-    "style": "staggered",
+    "style": "grid",
     "columns": 3,
     "tabletColumns": 2,
     "phoneColumns": 1,
@@ -64,15 +64,17 @@
     "shape": "original",
     "crop": "center"
   },
+  "extraSections": [
+    {
+      "heading": "On Stage",
+      "zoom": true,
+      "_block": "photos"
+    }
+  ],
   "next": {
     "show": true,
     "eyebrow": "Next",
     "label": "Resume",
     "link": "/resume"
-  },
-  "extraSections": [],
-  "fonts": {
-    "heading": "",
-    "body": ""
   }
 }
