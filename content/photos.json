@@ -49,10 +49,6 @@
     {
       "image": "/assets/img/action-tilt.png",
       "alt": "Mia in a tilt with her leg extended to the side"
-    },
-    {
-      "image": "/assets/img/action-lunge.png",
-      "alt": "Mia in a deep lunge reaching upward"
     }
   ],
   "galleryLayout": {
@@ -67,6 +63,33 @@
   "extraSections": [
     {
       "heading": "On Stage",
+      "photos": [
+        {
+          "image": "/assets/img/img-2927.jpeg",
+          "alt": "Mia in Tree Pose"
+        },
+        {
+          "image": "/assets/img/img-2928.jpeg",
+          "alt": "Mia Mog"
+        },
+        {
+          "image": "/assets/img/img-2931.jpeg",
+          "alt": "Mia in Wired"
+        },
+        {
+          "image": "/assets/img/img-2933.jpeg",
+          "alt": "Mia Solo"
+        }
+      ],
+      "layout": {
+        "style": "grid",
+        "columns": 3,
+        "tabletColumns": 3,
+        "phoneColumns": 2,
+        "spacing": 16,
+        "shape": "9:16",
+        "crop": "center"
+      },
       "zoom": true,
       "_block": "photos"
     }
