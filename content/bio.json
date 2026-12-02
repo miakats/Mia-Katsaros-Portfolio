@@ -1,6 +1,6 @@
 {
   "description": "Mia Katsaros is a dancer, choreographer, and dance teacher and a BFA Candidate in Dance at California State University, Long Beach.",
-  "eyebrow": "Dancer / Choreographer / Teacher",
+  "eyebrow": "Dancer / Choreographer / Artist",
   "title": "Bio",
   "headshot": "/assets/img/headshot.jpg",
   "headshotAlt": "Headshot of Mia Katsaros",
@@ -8,17 +8,25 @@
   "body": "<p>At CSULB, she has performed multiple BFA student works including <em>WIRED</em> by Elaina Greenawalt, <em>Living Carcass</em> by Eva Anderson, <em>Fidget</em> by Elise Conlay, and <em>You</em> by Maya Sabbah. She has also danced for faculty members, Danzel Thompson-Stout and Tsiambwom M. Akuchu.</p><p>Outside of CSULB, Mia has been able to perform in five dance films, <em>WIRED</em> and <em>I Just Found Out What Everybody Knows</em> by Elaina Greenawalt, <em>Fidget</em> by Elise Conlay, as well as dance concept videos as a member of Summit, a Contemporary Fusion Group. She has performed twice at Au.thenticity Dance Company &amp; <em>when the heart opens</em> (Vol. 3 and 4) and at MashUp Contemporary Dance Company Open Mic Night.</p><p>Throughout her collegiate career, Mia became inspired to develop her choreographic voice. Utilizing storytelling, musicality, and drawing from her own individual experiences, Mia has been able to develop her choreographic style over the past three years with professors Andrew Vaca, Tsiambwom M. Akuchu, and Keith Johnson.</p>",
   "highlight": {
     "show": true,
-    "label": "Choreographic debut",
+    "label": "Choreographic Debut",
     "title": "to let you see me",
     "details": "CSULB Variance BFA Dance Concert, in collaboration with composer Fernando Acosta"
   },
   "statementLabel": "Artist Statement",
-  "statement": "<p>My dance performance and choreography are deeply rooted in who I am and who I want to become, as I perform and create to push myself to grow as an artist. Drawing from personal experiences, I aim to tell stories of relatable human practices that are impacted heavily by emotions.</p><p>My latest work dives into the creation and discontinuation of emotional walls and how this defense mechanism changes the authentic self for the better and worse.</p><p>What is most important to me about artistry, is that it is truly mine and <strong>nothing will take that away from me.</strong></p>",
+  "statement": "<p>My dance performance and choreography are deeply rooted in who I am and who I want to become, as I perform and create to push myself to grow as an artist. Drawing from personal experiences, I aim to tell stories of relatable human practices that are impacted heavily by emotions.</p><p>My latest work dives into the creation and discontinuation of emotional walls and how this defense mechanism changes the authentic self for the better and worse.</p><p>What is most important to me about artistry, is that it is truly mine and nothing will take that away from me.</p>",
   "photos": [
-    { "image": "/assets/img/action-leap.png", "alt": "Mia Katsaros mid-leap with one arm raised" },
-    { "image": "/assets/img/action-tilt.png", "alt": "Mia Katsaros in a tilted extension" },
-    { "image": "/assets/img/action-lunge.png", "alt": "Mia Katsaros in a deep lunge reaching upward" }
+    {
+      "image": "/assets/img/action-tilt.png",
+      "alt": "Mia Katsaros in a tilted extension"
+    },
+    {
+      "image": "/assets/img/action-leap.png",
+      "alt": "Mia Katsaros mid-leap with one arm raised"
+    },
+    {
+      "image": "/assets/img/action-lunge.png",
+      "alt": "Mia Katsaros in a deep lunge reaching upward"
+    }
   ],
-  "nextLabel": "Watch the reel",
-  "fonts": { "heading": "", "body": "" }
+  "nextLabel": "Watch the reel"
 }
