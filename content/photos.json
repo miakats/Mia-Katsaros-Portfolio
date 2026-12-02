@@ -61,7 +61,7 @@
     "tabletColumns": 2,
     "phoneColumns": 1,
     "spacing": 16,
-    "shape": "original",
+    "shape": "16:9",
     "crop": "center"
   },
   "extraSections": [
