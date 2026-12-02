@@ -1,10 +1,9 @@
 {
   "description": "Dance reel of Mia Katsaros: performance and choreography.",
-  "eyebrow": "Performance & Choreography",
+  "eyebrow": "Performance",
   "title": "Reel",
   "youtube": "https://youtu.be/PI2Usi3B12Y",
-  "videoTitle": "Mia Katsaros dance reel",
+  "videoTitle": "Mia Katsaros Performance Reel",
   "fallbackText": "Can't see the video?",
-  "nextLabel": "Photos",
-  "fonts": { "heading": "", "body": "" }
+  "nextLabel": "Gallery"
 }
