@@ -133,5 +133,8 @@
     "eyebrow": "Next",
     "label": "Get in touch",
     "link": "/contact"
+  },
+  "fonts": {
+    "body": "Archivo"
   }
 }
