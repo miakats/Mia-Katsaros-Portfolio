@@ -17,20 +17,8 @@
   "galleryTitle": "Movement",
   "gallery": [
     {
-      "image": "/assets/img/action-leap.png",
-      "alt": "Mia mid-leap, one arm reaching up"
-    },
-    {
       "image": "/assets/img/action-kick.png",
       "alt": "Mia holding a high standing extension"
-    },
-    {
-      "image": "/assets/img/action-tilt.png",
-      "alt": "Mia in a tilt with her leg extended to the side"
-    },
-    {
-      "image": "/assets/img/action-lunge.png",
-      "alt": "Mia in a deep lunge reaching upward"
     },
     {
       "image": "/assets/img/action-curve.png",
@@ -43,6 +31,18 @@
     {
       "image": "/assets/img/action-sweep.png",
       "alt": "Mia sweeping low with arms extended forward"
+    },
+    {
+      "image": "/assets/img/action-leap.png",
+      "alt": "Mia mid-leap, one arm reaching up"
+    },
+    {
+      "image": "/assets/img/action-tilt.png",
+      "alt": "Mia in a tilt with her leg extended to the side"
+    },
+    {
+      "image": "/assets/img/action-lunge.png",
+      "alt": "Mia in a deep lunge reaching upward"
     }
   ],
   "nextLabel": "Resume"
