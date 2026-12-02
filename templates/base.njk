@@ -21,13 +21,13 @@
   <meta property="og:description" content="{{ d.description }}">
   <meta property="og:image" content="{{ shareImage }}">
   <meta property="og:type" content="website">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v={{ buildId }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {%- for href in s | fontLinks(d.fonts) %}
   <link rel="stylesheet" href="{{ href }}">
   {%- endfor %}
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ buildId }}">
   <style>{{ s | settingsCss(bodyClass, d.fonts, pageCss) | safe }}</style>
 </head>
 <body class="{{ bodyClass }}" data-email="{{ s.email }}" data-formspree="{{ s.formspreeId }}">
@@ -77,6 +77,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/main.js?v={{ buildId }}"></script>
 </body>
 </html>

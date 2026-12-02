@@ -27,6 +27,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("README.md");
   eleventyConfig.ignores.add("_site/**");
 
+  // Changes on every build, so browsers always fetch the newest style sheet and script
+  // (they're linked as style.css?v=<buildId>).
+  eleventyConfig.addGlobalData("buildId", String(Date.now()));
+
   // So the build works before any extra page exists
   eleventyConfig.addGlobalData("newpages", {});
 
