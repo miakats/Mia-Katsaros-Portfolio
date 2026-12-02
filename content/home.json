@@ -7,11 +7,5 @@
     "Artist"
   ],
   "reelButton": "Watch Reel",
-  "resumeButton": "View Resume",
-  "quickLinks": [
-    {
-      "title": "hi",
-      "link": "/bio"
-    }
-  ]
+  "resumeButton": "View Resume"
 }
