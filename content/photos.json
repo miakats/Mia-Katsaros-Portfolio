@@ -108,7 +108,7 @@
         "phoneColumns": 2,
         "spacing": 16,
         "shape": "9:16",
-        "crop": "top"
+        "crop": "center"
       },
       "zoom": true,
       "_block": "photos"
