@@ -4,25 +4,8 @@
   "roles": [
     "Dancer",
     "Choreographer",
-    "Teacher"
+    "Artist"
   ],
   "reelButton": "Watch Reel",
-  "resumeButton": "View Resume",
-  "quickLinks": [
-    {
-      "title": "Reel",
-      "text": "Performance and choreography",
-      "link": "/reel"
-    },
-    {
-      "title": "Resume",
-      "text": "Credits and training, with PDF download",
-      "link": "/resume"
-    },
-    {
-      "title": "Contact",
-      "text": "Booking and inquiries",
-      "link": "/contact"
-    }
-  ]
+  "resumeButton": "View Resume"
 }
